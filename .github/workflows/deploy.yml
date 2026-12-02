@@ -1,0 +1,20 @@
+# FTP deployment: OFF until cPanel credentials exist.
+# Later: add GitHub secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR.
+# Deploy to a staging folder first, never straight to the live site.
+name: Deploy (FTP)
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./src/
+          server-dir: ${{ secrets.FTP_DIR }}
+          dry-run: true
