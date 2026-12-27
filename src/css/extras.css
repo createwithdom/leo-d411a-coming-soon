@@ -1,0 +1,19 @@
+/* ===== Back to top ===== */
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); color: var(--ink); cursor: pointer; box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.25); transition: transform 0.2s; }
+.to-top::before { content: ""; width: 0.7rem; height: 0.7rem; border-top: 0.22rem solid currentColor; border-left: 0.22rem solid currentColor; transform: translateY(0.15rem) rotate(45deg); }
+.to-top:hover { transform: translateY(-3px); }
+.to-top:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ===== Greeting pop-up ===== */
+.hello { position: fixed; left: 1rem; right: 5rem; bottom: 1rem; z-index: 55; max-width: 24rem; padding: 1.25rem 1.25rem 1rem; border-top: 0.35rem solid var(--yellow); border-radius: 1rem; background: var(--ink); color: #fff; box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35); animation: hello-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes hello-in { from { opacity: 0; transform: translateY(1.5rem) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (min-width: 40rem) { .hello { right: auto; left: 1.5rem; bottom: 1.5rem; } }
+.hello :focus-visible { outline-color: var(--yellow); }
+.hello__kicker { margin: 0 2.5rem 0.5rem 0; color: var(--yellow); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.hello__quote { margin: 0 0 1rem; }
+.hello__quote p { margin: 0 0 0.5rem; color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.hello__quote footer { color: rgba(255, 255, 255, 0.8); font-size: 0.875rem; }
+.hello__close { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: #fff; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.hello__close:hover { background: rgba(255, 255, 255, 0.15); }
+.hello__more { min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 2px solid #fff; border-radius: 99rem; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.hello__more:hover { background: #fff; color: var(--ink); }
